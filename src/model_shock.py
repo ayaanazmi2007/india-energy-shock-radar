@@ -1,15 +1,7 @@
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import brier_score_loss, roc_auc_score
-from xgboost import XGBClassifier
-
-FEATURES = ["brent_ret_5d", "brent_ret_20d", "brent_vol_10d", "brent_vol_30d",
-            "brent_vol_ratio", "inr_ret_20d", "inr_vol_20d", "gpr_level",
-            "gpr_z90", "hormuz_ratio", "babel_ratio"]
-HORIZONS = {"7d": 5, "30d": 21}
+from common import FEATURES, HORIZONS, make_models
 
 df = pd.read_csv("data/processed/dataset.csv", parse_dates=["date"], index_col="date")
 raw = np.log(df["brent"]).diff()
@@ -18,17 +10,6 @@ raw = np.log(df["brent"]).diff()
 stress_flag = (raw.abs() >= 0.04).astype(float)
 df["past_stress_20"] = stress_flag.rolling(20).mean().shift(1)
 df = df.dropna(subset=FEATURES + ["past_stress_20"])
-
-
-def make_models():
-    return {
-        "logit": make_pipeline(StandardScaler(),
-                               LogisticRegression(C=0.5, max_iter=1000)),
-        "xgb": XGBClassifier(n_estimators=200, max_depth=3, learning_rate=0.05,
-                             subsample=0.8, colsample_bytree=0.8,
-                             eval_metric="logloss"),
-    }
-
 
 def walk_forward(target, gap, first_test="2022-01-01", step=63):
     data = df.dropna(subset=[target])

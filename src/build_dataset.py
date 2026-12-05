@@ -13,13 +13,28 @@ def load_series(path, column):
 
 
 def load_gpr():
-    g = pd.read_excel("data/raw/gpr_daily.xls")
-    if "date" in g.columns:
-        g["date"] = pd.to_datetime(g["date"])
-    else:
-        g["date"] = pd.to_datetime(g["DAY"].astype(str), format="%Y%m%d")
-    return g.set_index("date")["GPRD"].dropna()   # change GPRD if yours is named differently
+    g = pd.read_csv("data/raw/gpr_daily.csv")
+    cols = {c.lower(): c for c in g.columns}
 
+    # date column: 'date' or 'day' (any capitalisation)
+    dcol = cols.get("date") or cols.get("day")
+    if dcol is None:
+        raise KeyError(f"No date column found. Columns are: {list(g.columns)}")
+    d = g[dcol]
+    if pd.api.types.is_numeric_dtype(d):          # numbers like 20260325
+        g["date"] = pd.to_datetime(d.astype("int64").astype(str), format="%Y%m%d")
+    else:
+        g["date"] = pd.to_datetime(d)
+
+    # risk column: prefer GPRD, otherwise the first column containing 'gpr'
+    rcol = cols.get("gprd")
+    if rcol is None:
+        matches = [c for c in g.columns if "gpr" in c.lower()]
+        if not matches:
+            raise KeyError(f"No GPR column found. Columns are: {list(g.columns)}")
+        rcol = matches[0]
+    print("GPR using date column:", dcol, "| risk column:", rcol)
+    return g.set_index("date")[rcol].dropna()
 
 def load_choke():
     c = pd.read_csv("data/raw/chokepoints.csv", parse_dates=["date"])
