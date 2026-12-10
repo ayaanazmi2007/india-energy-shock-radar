@@ -1,2 +1,3 @@
 features_as_of,p_logit_7d,p_xgb_7d,p_logit_30d,p_xgb_30d,regime,p_crisis_in_5d,risk_score,risk_band,bill_p50_usd_bn
 2026-12-01,0.41,0.3366,0.5367,0.9363,tense,0.0312,52.2,elevated,16.24
+2026-12-08,0.479,0.7442,0.7512,0.9703,tense,0.0312,58.6,elevated,16.77
