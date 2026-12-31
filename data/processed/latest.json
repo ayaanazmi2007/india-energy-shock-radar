@@ -1,23 +1,23 @@
 {
-  "features_as_of": "2026-12-22",
-  "p_logit_7d": 0.6324,
-  "p_xgb_7d": 0.2975,
-  "p_logit_30d": 0.9146,
-  "p_xgb_30d": 0.6318,
+  "features_as_of": "2026-12-29",
+  "p_logit_7d": 0.5999,
+  "p_xgb_7d": 0.6061,
+  "p_logit_30d": 0.8924,
+  "p_xgb_30d": 0.8431,
   "regime": "crisis",
-  "p_crisis_in_5d": 0.8541,
-  "risk_score": 64.9,
-  "risk_band": "elevated",
+  "p_crisis_in_5d": 0.8017,
+  "risk_score": 67.6,
+  "risk_band": "high",
   "bill_usd_bn": {
-    "p5": 13.17,
-    "p25": 14.5,
-    "p50": 15.36,
-    "p75": 16.35,
-    "p95": 17.99
+    "p5": 12.66,
+    "p25": 13.78,
+    "p50": 14.57,
+    "p75": 15.33,
+    "p95": 16.81
   },
   "data_as_of": {
-    "brent": "2026-12-22",
-    "usd_inr": "2026-12-18",
-    "chokepoints": "2026-12-20"
+    "brent": "2026-12-29",
+    "usd_inr": "2026-12-24",
+    "chokepoints": "2026-12-27"
   }
 }
